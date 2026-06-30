@@ -1,9 +1,20 @@
 node_modules
 dist
+build
 .test-build
+.chrome-debug-profile
+.supabase-home
+.vscode
+.idea
+.fleet
+.history
 .env
+.env.local
 .env.*
 !.env.example
+*.local
+*.log
+*.tmp
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -11,4 +22,5 @@ pnpm-debug.log*
 dev.log
 dev.err.log
 .DS_Store
-*.local
+Thumbs.db
+desktop.ini
