@@ -1,0 +1,94 @@
+﻿@page {
+  size: A4 portrait;
+  margin: 5mm;
+}
+
+.invoice-print-shell {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 30%),
+    linear-gradient(180deg, #eef2f7 0%, #e5ebf3 100%);
+}
+
+.invoice-document {
+  font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.invoice-watermark {
+  position: absolute;
+  inset: 38% 8% auto;
+  transform: rotate(-28deg);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: rgba(17, 17, 17, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-print-shell,
+  .invoice-print-shell * {
+    visibility: visible;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .invoice-print-shell {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .invoice-print-shell > :not(.no-print) {
+    display: block;
+  }
+
+  .invoice-document {
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .invoice-document table {
+    page-break-inside: auto;
+  }
+
+  .invoice-document thead {
+    display: table-header-group;
+  }
+
+  .invoice-document tfoot {
+    display: table-row-group;
+  }
+
+  .invoice-document tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-document .invoice-watermark {
+    opacity: 0.14;
+  }
+}

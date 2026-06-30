@@ -1,0 +1,65 @@
+@page {
+  size: A4 landscape;
+  margin: 6mm;
+}
+
+.sales-history-summary-document {
+  font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .sales-history-print-shell,
+  .sales-history-print-shell * {
+    visibility: visible;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .sales-history-print-shell {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .sales-history-summary-document {
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .sales-history-summary-document table {
+    page-break-inside: auto;
+  }
+
+  .sales-history-summary-document thead {
+    display: table-header-group;
+  }
+
+  .sales-history-summary-document tfoot {
+    display: table-row-group;
+  }
+
+  .sales-history-summary-document tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

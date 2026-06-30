@@ -1,0 +1,8 @@
+project_id = "medical-distribution-erp"
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["seed/001_minimal_seed.sql"]

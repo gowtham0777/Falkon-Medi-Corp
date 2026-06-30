@@ -1,0 +1,1 @@
+export { InventoryReadService as InventoryService } from "./InventoryReadService";
